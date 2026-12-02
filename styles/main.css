@@ -750,7 +750,8 @@ main > .icon-button {
   margin: 0;
 }
 
-.settings-list a {
+.settings-list a,
+.settings-list span {
   /* each row is a full-width link */
   display: block;
   padding: var(--space-sm) 0;

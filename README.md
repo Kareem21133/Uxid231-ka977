@@ -33,3 +33,10 @@ Other stuff AI helped with that isn't in a comment:
 - it helped me find a bunch of bugs like typos in class names, rules being in the wrong order, and stuff overlapping. it explained the fixes so I actually understood them
 - it gave me ideas for the welcome page heading and logo
 - helped me format my code make it look more clean too
+
+Some of the prompts i used:
+
+- "how would we make a placeholder for the accounts profile pic"
+- "is it still possible to put the icons of our friends on the map"
+- "im trying to add the back arrow into sign in and sign up but now the arrow is ontop of welcome back"
+- "we gotta optimize the images how would we do that to all of our images"
