@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transit App | Events</title>
+    <title>Events</title>
     <link
       href="https://fonts.googleapis.com/icon?family=Material+Icons"
       rel="stylesheet"
@@ -11,51 +11,35 @@
     <link rel="stylesheet" href="styles/main.css" />
   </head>
 
-  <body>
+  <body class="has-tab-bar">
     <main>
-      <h1>Events Near You</h1>
+      <h1>Events</h1>
 
-      <!-- link to the bars page -->
-      <p><a href="bars.html">See bars near you</a></p>
+      <article class="event-card">
+        <img src="images/events/bar-meetup.webp" alt="" class="event-thumb" />
+        <h2 class="event-title">Bar Meetup</h2>
+        <p class="event-info">Today, 5:30 PM · McGillin's</p>
+        <p class="event-going">3 friends going</p>
+        <a href="where-to.html" class="btn btn-primary event-join">Join</a>
+      </article>
 
-      <section>
-        <article class="event-card">
-          <h2>Happy Hour Meetup</h2>
-          <p>Today, 5:30 PM.</p>
-          <p>Good Good Things</p>
-          <img
-            class="event-img"
-            src="images/good-good-things.png"
-            alt="Interior of a bar with candlelit tables and framed portraits"
-          />
-          <a href="event-detail.html">View event</a>
-        </article>
+      <article class="event-card">
+        <img src="images/events/concert.webp" alt="" class="event-thumb" />
+        <h2 class="event-title">Concert Group</h2>
+        <p class="event-info">Tomorrow, 7:00 PM · Xfinity Mobile Arena</p>
+        <p class="event-going">Liv is going</p>
+        <a href="where-to.html" class="btn btn-primary event-join">Join</a>
+      </article>
 
-        <article class="event-card">
-          <h2>Concert</h2>
-          <p>Tomorrow, 8:00 PM.</p>
-          <p>Xfinity Arena</p>
-          <img
-            class="event-img"
-            src="images/xfinity-arena.png"
-            alt="Xfinity Mobile Arena exterior lit up in purple lights"
-          />
-          <a href="event-detail.html">View event</a>
-        </article>
-
-        <article class="event-card">
-          <h2>Coffee Study Group</h2>
-          <p>Tomorrow, 4:00 PM.</p>
-          <p>Madis</p>
-          <img
-            class="event-img"
-            src="images/madis.png"
-            alt="Madis coffee shop sign"
-          />
-          <a href="event-detail.html">View event</a>
-        </article>
-      </section>
+      <article class="event-card">
+        <img src="images/events/coffee.webp" alt="" class="event-thumb" />
+        <h2 class="event-title">Coffee Meetup</h2>
+        <p class="event-info">Today, 4:30 PM · Madis</p>
+        <p class="event-going">Be the first to join</p>
+        <a href="where-to.html" class="btn btn-primary event-join">Join</a>
+      </article>
     </main>
+
     <nav class="tab-bar" aria-label="Main">
       <a href="index.html">
         <span class="material-icons" aria-hidden="true">home</span>
@@ -74,9 +58,5 @@
         Account
       </a>
     </nav>
-
-    <footer>
-      <p>Transit App</p>
-    </footer>
   </body>
 </html>

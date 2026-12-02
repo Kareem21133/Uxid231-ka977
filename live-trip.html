@@ -3,38 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transit App | Live Trip</title>
+    <title>Live trip</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles/main.css" />
   </head>
 
-  <body>
-    <header>
-      <p>Transit App</p>
+  <body class="live-page">
+    <div class="map-header">
+      <img
+        src="images/map-route.webp"
+        alt="Map showing your Uber on the way to McGillin's"
+        class="map-img"
+      />
+      <a
+        href="trip-review.html"
+        class="icon-button map-back"
+        aria-label="Back to review trip"
+      >
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
+      </a>
+      <p class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live · sharing with 3 friends
+      </p>
+    </div>
 
-      <nav>
-        <a href="index.html" class="current">Home</a>
-        <a href="events.html">Events</a>
-        <a href="friends.html">Friends</a>
-        <a href="account.html">Account</a>
-      </nav>
-    </header>
+    <main class="sheet">
+      <div class="eta">
+        <p class="eta-label">Arriving in</p>
+        <p class="eta-time">10 min</p>
+        <p class="eta-to">To <strong>McGillin's</strong></p>
+      </div>
+      <!--AI HELPED ME MAKE THE LIVE BAR-->
+      <div
+        class="progress"
+        role="progressbar"
+        aria-label="Trip progress"
+        aria-valuenow="40"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div class="progress-fill"></div>
+      </div>
 
-    <main>
-      <h1>On your way</h1>
-      <!-- arrival time -->
+      <p class="friend-note">
+        <span class="avatar avatar-sm avatar-cyan" aria-hidden="true">K</span>
+        <strong>Keira</strong> is already at McGillin's
+      </p>
 
-      <section>
-        <h2>Trip progress</h2>
-      </section>
-
-      <section>
-        <h2>Share your trip</h2>
-        <!-- let friends see where you are, link to friends page -->
-      </section>
+      <a href="#" class="btn btn-outline">
+        <span class="material-icons" aria-hidden="true">ios_share</span>
+        Share trip
+      </a>
+      <a href="index.html" class="btn btn-primary">Done</a>
     </main>
-
-    <footer>
-      <p>Transit App</p>
-    </footer>
   </body>
 </html>

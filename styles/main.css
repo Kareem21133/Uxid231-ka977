@@ -2,7 +2,13 @@
 px for hairlines. When you want exactly one pixel — a thin border — a fixed unit is the right call. That's about the only place it is.
 em compounds. It's relative to the element's own font-size, so nested em values multiply. Handy for padding that scales with a button's text; surprising if you forget it.
 % is relative to the parent, not the viewport. width: 50% is half the containing block.
-ch for measure, vh/vw for the viewport. max-width: 60ch caps line length (week 6); min-height: 100vh makes a section at least one screen tall.*/
+ch for measure, vh/vw for the viewport. max-width: 60ch caps line length (week 6); min-height: 100vh makes a section at least one screen tall.
+
+::before is before the image while ::after is after the image 
+
+block: 
+
+*/
 
 /* ---------- Reset ---------- */
 *,
@@ -38,6 +44,8 @@ ch for measure, vh/vw for the viewport. max-width: 60ch caps line length (week 6
   --color-on-navy: #ffffff; /* main text on navy | 18:1 */
   --color-on-navy-muted: #b8c0da; /* tagline on navy | 10:1 */
   --color-navy-border: #3a4466; /* outline button + placeholder edge */
+
+  --color-live: #c6f432; /* lime "live"*/
 
   --avatar-orange-bg: #ffe3d6;
   --avatar-orange-text: #9a3412;
@@ -226,6 +234,24 @@ button:focus-visible {
   background-color: var(--color-brand-dark);
 }
 
+.btn .material-icons {
+  /* icon will line up with the button text instead of the bottom edge */
+  margin: 0 0.25rem 0 0;
+  font-size: 20px;
+  vertical-align: -3px;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--color-muted-text);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
 /* ---------- Forms: sign in / sign up ---------- */
 label {
   /* form labels */
@@ -244,16 +270,8 @@ input {
   max-width: 28rem;
 }
 
-.back-link {
-  /* back arrow at top */
-  display: inline-block;
-  padding: var(--space-xs) 0;
-  margin: 0 0 var(--space-lg);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-}
-
-.auth-page .icon-button {
+/* ai helped me with this error i was getting so it changed auth-page to main using >  */
+main > .icon-button {
   /* space under the round back button */
   margin: 0 0 var(--space-lg);
 }
@@ -312,7 +330,9 @@ input {
 }
 
 .auth-form .btn,
-.trip-form .btn {
+.trip-form .btn,
+.ride-form .btn,
+.pay-form .btn {
   /* real button needs these to match the link-buttons */
   width: 100%;
   border: none;
@@ -330,6 +350,7 @@ input {
 /* ---------- Welcome page ---------- */
 .welcome-page {
   /* navy screen with breathing room on every side */
+  position: relative;
   min-height: 100vh;
   padding: var(--space-xl) var(--space-md) var(--space-lg);
   background-color: var(--color-navy);
@@ -350,13 +371,13 @@ input {
   height: 40px;
   border-radius: 12px;
   padding: 9px; /* (40 - 22) / 2 centers the 22px image */
-  background-color: var(--color-brand);
+  background: linear-gradient(135deg, var(--color-brand), #a855f7);
 }
 
-.logo img {
+.logo .material-icons {
   display: block;
   width: 22px;
-  height: 22px;
+  color: var(--color-on-brand);
 }
 
 .welcome-page header p {
@@ -369,19 +390,49 @@ input {
   color: var(--color-on-navy);
 }
 
-.hero-placeholder {
-  /* space for an illustration later */
-  max-width: var(--content-width);
-  height: 300px;
-  margin-top: var(--space-lg);
-  margin-inline: auto;
-  border: 2px dashed var(--color-navy-border);
-  border-radius: 24px;
+.welcome-hero {
+  /* photo pinned to the top of the page, edge to edge */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70vh;
+}
+
+.welcome-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* AI HELPED ME MAKE THIS FADE OUT (took notes throughout since i thought this would be really useful later) */
+.welcome-hero::after {
+  /* a see through layer that fades the photo into navy */
+  content: ""; /* The box content will be blank if u put a word itll show */
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    /* reads top to bottom | 60% navy at the very top, so logo is easy to read | clear from 35 % to 55% so the image shows*/
+    to bottom,
+    rgb(11 18 48 / 0.6),
+    transparent 35%,
+    transparent 55%,
+    var(--color-navy) /* solid navy at the bottom so it melts into the page */
+  );
+}
+
+.welcome-page header,
+.welcome-page main {
+  /* positioned + later in the html so it sits on the top of the photo( used on all images)*/
+  position: relative;
 }
 
 .welcome-page main {
   /* body already has side padding, so only space on top */
-  padding: var(--space-xl) 0 0;
+  padding: 28rem 0 0;
 }
 
 .welcome-page h1 {
@@ -424,27 +475,15 @@ input {
   color: var(--color-on-navy-muted);
 }
 
-/* ---------- Rides + trips ---------- */
-.ride-option {
-  /* subway, bus, uber, walk */
-  padding: var(--space-sm);
-  margin: 0 0 var(--space-sm);
-  border: 1px solid var(--color-border);
-}
-
-.trip-summary {
-  /* trip info box on review page */
-  padding: var(--space-md);
-  background-color: var(--color-surface);
-}
-
 /* ---------- Events ---------- */
 .event-card {
   /* each event */
+  position: relative;
   padding: var(--space-md);
   margin: 0 0 var(--space-md);
-  background-color: var(--color-background);
   border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-background);
 }
 
 .event-card:hover {
@@ -452,25 +491,57 @@ input {
   background-color: var(--color-surface);
 }
 
-.event-card h2 {
-  /* event name, same as other h2s for now */
-}
-
 .event-card p {
-  /* time + location */
+  /* time + friends lines */
   color: var(--color-muted-text);
 }
 
-.event-img {
-  /* event pic */
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  border-radius: 8px;
-  margin-top: var(--space-xs);
+.event-thumb {
+  /* small square photo in top left */
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
+.event-title,
+.event-info,
+.event-going {
+  margin-left: 5.5rem;
+}
+
+.event-title {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+}
+
+.event-info {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  padding-right: 4rem;
+  font-size: var(--font-size-sm);
+}
+
+.event-going {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-right: 5rem;
+  font-size: var(--font-size-sm);
+}
+
+.event-join {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+}
 /* ---------- Venues (bars near you) ---------- */
 .venue-card {
   /* each bar / venue */
@@ -480,26 +551,119 @@ input {
 }
 
 /* ---------- Friends ---------- */
-.friends-table {
-  /* friends table */
+.friends-header {
+  position: relative;
+}
+.friends-header .add-friend-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -22px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* AI HELPED ME WITH THE MAP AND PUTTING FRIENDS ON THE MAP */
+
+.friends-map {
+  /* anchor for the pins + space before "Out now" */
+  position: relative;
+  margin: 0 0 var(--space-lg);
+}
+
+.friends-map-img {
+  display: block;
   width: 100%;
-  border-collapse: collapse;
-  margin-top: var(--space-sm);
+  height: 240px;
+  object-fit: cover;
 }
 
-.friends-table th,
-.friends-table td {
-  /* table cells */
-  border: 1px solid var(--color-border);
-  padding: var(--space-xs);
-  text-align: left;
+.friends-map .friend-pin {
+  /* avatar floating on the map with a white ring */
+  position: absolute;
+  margin: 0;
+  border: 3px solid var(--color-background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  line-height: 38px; /* 44px - 3px border on top and bottom */
 }
 
-.friends-table th {
-  /* header row */
-  background-color: var(--color-surface);
+.pin-ev {
+  top: 42%;
+  left: 50%;
 }
 
+.pin-liv {
+  top: 70%;
+  left: 30%;
+}
+
+.friends-map + h2 {
+  /* the h2 will be added right after the map so only "Out now" gets smaller and not other headings */
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+}
+
+.friend-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.friend-row {
+  /* room on the left for the avatar, on the right for the button */
+  position: relative;
+  padding: var(--space-sm) 6.5rem var(--space-sm) 3.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.friend-row:last-child {
+  border-bottom: none;
+}
+
+.friend-row .avatar {
+  /* avatar pinned on the left, centered up and down */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin: -22px 0 0 0;
+}
+
+.friend-row-name {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}
+
+.friend-row-status {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-text);
+}
+
+.meet-btn {
+  /* small light blue button on the right */
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -20px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 12px;
+  background-color: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.meet-btn:hover {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.meet-btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
 /* ---------- Settings + account ---------- */
 .profile-card {
   /* centered card at the top */
@@ -648,9 +812,17 @@ input {
 }
 
 .search-bar {
-  /* one rounded search box; icon sits on top of the input */
+  /* a link styled like a search box; clicking it goes to Where to */
+  display: block;
   position: relative;
   margin: 0 0 var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 3rem;
+  border: 1px solid var(--color-muted-text);
+  border-radius: 18px;
+  background-color: var(--color-background);
+  color: var(--color-muted-text);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
 }
 
 .search-bar .material-icons {
@@ -662,20 +834,11 @@ input {
   color: var(--color-brand);
 }
 
-.search-bar input {
-  /* extra left padding leaves room for the icon */
-  display: block;
-  width: 100%;
-  padding: var(--space-sm) var(--space-sm) var(--space-sm) 3rem;
-  border: 1px solid var(--color-muted-text);
-  border-radius: 18px;
-  background-color: var(--color-background);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
+.search-bar:hover {
+  border-color: var(--color-brand);
 }
 
-.search-bar input:focus-visible {
-  border-color: var(--color-brand);
+.search-bar:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -693,6 +856,7 @@ input {
   margin: 0 var(--space-xs) var(--space-xs) 0;
 }
 .chip {
+  /*AI HELPED ME WITH THIS AREA*/
   display: inline-block;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--color-border);
@@ -795,24 +959,14 @@ input {
   background-color: var(--color-navy);
 }
 
-.event-highlight h3 {
-  margin: 0 0 var(--space-xs);
-  font-size: var(--font-size-md);
+.event-highlight .event-title {
+  /* white title on the navy card */
+  color: var(--color-on-navy);
 }
+
 .event-highlight p {
-  margin: 0;
+  /* light gray text on navy */
   color: var(--color-on-navy-muted);
-}
-
-.event-highlight .btn {
-  /* Join button, only as wide as its text */
-  display: inline-block;
-  margin: var(--space-sm) 0 0;
-}
-
-#destination:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 /* ---------- Where to ---------- */
@@ -873,7 +1027,9 @@ input {
   color: var(--color-muted-text);
 }
 
-.trip-form .btn {
+.trip-form .btn,
+.ride-form .btn,
+.pay-form .btn {
   /* pinned to the bottom so it's always visible */
   position: fixed;
   left: var(--space-md);
@@ -882,7 +1038,6 @@ input {
   width: auto;
   max-width: var(--content-width);
   margin-inline: auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .has-fixed-button {
@@ -932,6 +1087,330 @@ input {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
   color: var(--color-muted-text);
+}
+
+/* ---------- Choose a ride ---------- */
+.ride-trip {
+  /* "To McGillin's · 1.1 mi" under the heading */
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted-text);
+}
+
+.ride-list {
+  /* fieldsets come with a border + padding by default */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ride-option {
+  /* each ride is a card; room on the left for the icon, right for the price */
+  display: block;
+  position: relative;
+  padding: var(--space-sm) 5rem var(--space-sm) 4rem;
+  margin: 0 0 var(--space-xs);
+  border: 2px solid var(--color-border);
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.ride-option:hover {
+  border-color: var(--color-brand);
+}
+
+.ride-icon {
+  /* rounded square on the left, centered up and down */
+  position: absolute;
+  left: var(--space-sm);
+  top: 50%;
+  margin-top: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  line-height: 40px;
+  text-align: center;
+}
+
+.ride-name {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}
+
+.ride-detail {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-text);
+}
+
+.ride-price {
+  /* pinned to the right side, centered up and down */
+  position: absolute;
+  right: var(--space-sm);
+  top: 50%;
+  margin-top: -13px;
+  font-weight: var(--font-weight-bold);
+}
+
+.ride-input:checked + .ride-option {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-tint);
+}
+
+.ride-input:checked + .ride-option .ride-icon {
+  /* the picked card's icon turns solid blue */
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.ride-input:focus-visible + .ride-option {
+  /* keyboard focus shows on the card, since the radio is hidden */
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Review trip ---------- */
+.review-card {
+  /* gray rounded box, used on a section, a link and a label */
+  display: block;
+  position: relative;
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 0 var(--space-sm);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.summary-row {
+  /* label on the left; the value gets pinned right */
+  position: relative;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  color: var(--color-muted-text);
+}
+
+.summary-value {
+  position: absolute;
+  right: 0;
+  top: var(--space-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.summary-total {
+  /* line above + bold, so the total stands out */
+  margin-top: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.summary-total .summary-value {
+  /* follows the extra top padding on the total row */
+  top: var(--space-sm);
+}
+
+.review-ride {
+  /* Uber row: icon on the left, "Change" on the right */
+  position: relative;
+  min-height: 40px;
+  padding: 0 4rem 0 3.5rem;
+  margin: 0 0 var(--space-xs);
+}
+
+.review-ride .ride-icon {
+  /* reuse the ride icon, but flush left and solid blue */
+  left: 0;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.review-change {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -13px;
+  font-weight: var(--font-weight-bold);
+}
+
+.review-payment {
+  /* card icon on the left */
+  padding-left: 3.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.review-payment .material-icons {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  margin-top: -12px;
+  color: var(--color-brand);
+}
+
+.review-payment:hover {
+  color: var(--color-brand);
+}
+
+.share-toggle {
+  /* room on the right for the switch */
+  padding-right: 5rem;
+  cursor: pointer;
+}
+
+.share-title {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}
+
+.share-detail {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-text);
+}
+
+.switch {
+  /*AI HELPED ME WITH THE SWITCH ON AND OFF*/
+  /* the pill-shaped track, gray when off */
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  margin-top: -16px;
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: var(--color-muted-text);
+  transition: background-color 0.2s;
+}
+
+.switch::after {
+  /* the white knob, drawn with CSS */
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  transition: left 0.2s;
+}
+
+.share-input:checked + .share-toggle .switch {
+  /* on: blue track */
+  background-color: var(--color-brand);
+}
+
+.share-input:checked + .share-toggle .switch::after {
+  /* on: knob slides right (52 - 26 - 3 = 23) */
+  left: 23px;
+}
+
+.share-input:focus-visible + .share-toggle {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Live trip ---------- */
+.live-page .map-img {
+  /* bigger map here: the map is the main thing on this screen */
+  height: 40vh;
+}
+
+.live-pill {
+  /* AI HELPED ME WITH THE LIVE PILL */
+  /* dark pill floating next to the back button */
+  position: absolute;
+  top: var(--space-sm);
+  left: 4.25rem;
+  right: var(--space-md);
+  margin: 0;
+  padding: 0 var(--space-sm);
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--color-navy);
+  color: var(--color-on-navy);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 44px;
+}
+
+.live-dot {
+  /* small lime "live" light */
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 var(--space-xs) 0 0;
+  border-radius: 50%;
+  background-color: var(--color-live);
+  vertical-align: middle;
+}
+
+.eta {
+  /* anchor so "To McGillin's" can sit on the right */
+  position: relative;
+  margin: 0 0 var(--space-sm);
+}
+
+.eta-label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-muted-text);
+}
+
+.eta-time {
+  /* the big "10 min" */
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.03em;
+}
+
+.eta-to {
+  /* pinned to the bottom right of the ETA block */
+  position: absolute;
+  right: 0;
+  bottom: 0.25rem;
+  margin: 0;
+  color: var(--color-muted-text);
+}
+
+.eta-to strong {
+  color: var(--color-text);
+}
+
+.progress {
+  /* gray track */
+  height: 8px;
+  margin: 0 0 var(--space-md);
+  border-radius: 999px;
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  /* blue part: 40% of the track's width */
+  width: 40%;
+  height: 100%;
+  background-color: var(--color-brand);
+}
+
+.friend-note {
+  /* gray box with Keira's avatar */
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-sm);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.friend-note .avatar {
+  /* avatar sits on the same line as the text */
+  margin: 0 var(--space-xs) 0 0;
+  vertical-align: middle;
 }
 
 /* ---------- Bottom tab bar ---------- */

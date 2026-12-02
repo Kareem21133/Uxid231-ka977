@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transit App | Friends</title>
+    <title>Friends</title>
     <link
       href="https://fonts.googleapis.com/icon?family=Material+Icons"
       rel="stylesheet"
@@ -11,39 +11,66 @@
     <link rel="stylesheet" href="styles/main.css" />
   </head>
 
-  <body>
+  <body class="has-tab-bar">
     <main>
-      <h1>Friends</h1>
+      <header class="friends-header">
+        <h1>Friends</h1>
+        <a
+          href="add-friends.html"
+          class="icon-button add-friend-btn"
+          aria-label="Add friends"
+        >
+          <span class="material-icons" aria-hidden="true">person_add</span>
+        </a>
+      </header>
 
-      <section>
-        <h2>Your Friends</h2>
-        <table class="friends-table">
-          <tr>
-            <th>Name</th>
-            <th>Status</th>
-          </tr>
-          <tr>
-            <td>Noah</td>
-            <td class="friend-status">On Subway</td>
-          </tr>
-          <tr>
-            <td>Kareem</td>
-            <td class="friend-status">In Uber</td>
-          </tr>
-          <tr>
-            <td>Ishan</td>
-            <td class="friend-status">At Bar</td>
-          </tr>
-        </table>
-      </section>
+      <div class="friends-map">
+        <img
+          src="images/map.webp"
+          alt="Map showing where your friends are right now"
+          class="friends-map-img"
+        />
+        <span
+          class="avatar avatar-sm avatar-purple friend-pin pin-ev"
+          aria-hidden="true"
+          >E</span
+        >
+        <span
+          class="avatar avatar-sm avatar-orange friend-pin pin-liv"
+          aria-hidden="true"
+          >L</span
+        >
+      </div>
 
-      <section>
-        <h2>Add Friends</h2>
+      <h2>Out now</h2>
+      <ul class="friend-rows">
+        <li class="friend-row">
+          <span class="avatar avatar-sm avatar-purple" aria-hidden="true"
+            >E</span
+          >
+          <span class="friend-row-name">Ev</span>
+          <span class="friend-row-status">In an Uber</span>
+          <a href="where-to.html" class="meet-btn">Meet up</a>
+        </li>
 
-        <p>Find and add friends to make plans and travel together.</p>
-        <a href="add-friends.html">Add friends</a>
-      </section>
+        <li class="friend-row">
+          <span class="avatar avatar-sm avatar-orange" aria-hidden="true"
+            >L</span
+          >
+          <span class="friend-row-name">Liv</span>
+          <span class="friend-row-status">On the subway</span>
+          <a href="where-to.html" class="meet-btn">Meet up</a>
+        </li>
+
+        <li class="friend-row">
+          <span class="avatar avatar-sm avatar-cyan" aria-hidden="true">K</span>
+          <span class="friend-row-name">Keira</span>
+          <span class="friend-row-status">At McGillin's</span>
+          <a href="where-to.html" class="meet-btn">Join</a>
+        </li>
+      </ul>
     </main>
+
     <nav class="tab-bar" aria-label="Main">
       <a href="index.html">
         <span class="material-icons" aria-hidden="true">home</span>
@@ -62,8 +89,5 @@
         Account
       </a>
     </nav>
-    <footer>
-      <p>Transit App</p>
-    </footer>
   </body>
 </html>

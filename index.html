@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transit App | Home</title>
+    <title>Home</title>
     <link
       href="https://fonts.googleapis.com/icon?family=Material+Icons"
       rel="stylesheet"
@@ -18,30 +18,24 @@
         <h1>Where to tonight?</h1>
       </header>
 
-      <form class="search-bar" action="where-to.html">
-        <label for="destination" class="visually-hidden">Destination</label>
-        <span class="material-icons" aria-hidden="true"> search</span>
-        <input
-          type="search"
-          id="destination"
-          name="destination"
-          placeholder="Search destination"
-        />
-      </form>
+      <a href="where-to.html" class="search-bar">
+        <span class="material-icons" aria-hidden="true">search</span>
+        Search destination
+      </a>
 
       <ul class="shortcut-list" aria-label="Saved places">
         <li>
-          <a href="where-to.html" class="chip"
+          <a href="choose-ride.html" class="chip"
             >Home <span class="material-icons" aria-hidden="true">home</span></a
           >
         </li>
         <li>
-          <a href="where-to.html" class="chip"
+          <a href="choose-ride.html" class="chip"
             >Work <span class="material-icons" aria-hidden="true">work</span></a
           >
         </li>
         <li>
-          <a href="where-to.html" class="chip"
+          <a href="choose-ride.html" class="chip"
             >Favorites
             <span class="material-icons" aria-hidden="true">favorite</span></a
           >
@@ -56,21 +50,21 @@
               >E</span
             >
             <p class="friend-name">Ev</p>
-            <p class="friend-status">On subway</p>
+            <p class="friend-status">In Uber</p>
           </li>
           <li class="friend-card">
             <span class="avatar avatar-sm avatar-orange" aria-hidden="true"
               >L</span
             >
             <p class="friend-name">Liv</p>
-            <p class="friend-status">In Uber</p>
+            <p class="friend-status">On Subway</p>
           </li>
           <li class="friend-card">
             <span class="avatar avatar-sm avatar-cyan" aria-hidden="true"
               >K</span
             >
             <p class="friend-name">Keira</p>
-            <p class="friend-status">At a bar</p>
+            <p class="friend-status">At McGillin's</p>
           </li>
           <li class="friend-card friend-card-add">
             <a href="friends.html">
@@ -89,10 +83,11 @@
       <section class="home-section">
         <h2>Events happening tonight</h2>
         <article class="event-card event-highlight">
-          <h3>Bar Meetup</h3>
-          <p>Today, 5:30pm | McGillins</p>
-          <p>3 friends going</p>
-          <a href="events.html" class="btn btn-primary">Join</a>
+          <img src="images/events/bar-meetup.webp" alt="" class="event-thumb" />
+          <h3 class="event-title">Bar Meetup</h3>
+          <p class="event-info">Today, 5:30 PM · McGillin's</p>
+          <p class="event-going">3 friends going</p>
+          <a href="events.html" class="btn btn-primary event-join">Join</a>
         </article>
       </section>
     </main>
@@ -115,8 +110,5 @@
         Account
       </a>
     </nav>
-    <footer>
-      <p>Transit App</p>
-    </footer>
   </body>
 </html>

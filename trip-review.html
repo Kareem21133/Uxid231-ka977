@@ -3,42 +3,76 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transit App | Review Trip</title>
+    <title>Review trip</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles/main.css" />
   </head>
 
-  <body>
-    <header>
-      <p>Transit App</p>
-
-      <nav>
-        <a href="index.html" class="current">Home</a>
-        <a href="events.html">Events</a>
-        <a href="friends.html">Friends</a>
-        <a href="account.html">Account</a>
-      </nav>
-    </header>
-
+  <body class="has-fixed-button">
     <main>
+      <a
+        href="choose-ride.html"
+        class="icon-button"
+        aria-label="Back to choose a ride"
+      >
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
+      </a>
+
       <h1>Review trip</h1>
 
-      <section class="trip-summary">
-        <!-- from -->
-        <!-- to -->
-        <!-- ride type -->
-        <!-- arrival time + price -->
+      <section class="review-card" aria-label="Route">
+        <p class="summary-row">
+          From <span class="summary-value">Current location</span>
+        </p>
+        <p class="summary-row">
+          To <span class="summary-value">McGillin's</span>
+        </p>
       </section>
 
-      <section>
-        <h2>Pay with</h2>
-        <!-- payment method, link to payment page to change it -->
+      <section class="review-card" aria-label="Ride and price">
+        <p class="review-ride">
+          <span class="material-icons ride-icon" aria-hidden="true"
+            >directions_car</span
+          >
+          <span class="ride-name">Uber</span>
+          <span class="ride-detail">Rideshare · pickup in 6 min</span>
+          <a href="choose-ride.html" class="review-change">Change</a>
+        </p>
+
+        <p class="summary-row">
+          Total time <span class="summary-value">6 min</span>
+        </p>
+        <p class="summary-row">
+          Ride fare <span class="summary-value">$13.26</span>
+        </p>
+        <p class="summary-row summary-total">
+          Total <span class="summary-value">$13.26</span>
+        </p>
       </section>
 
-      <!-- confirm link to live trip -->
+      <a href="#" class="review-card review-payment">
+        <span class="material-icons" aria-hidden="true">credit_card</span>
+        Visa •••• 4821
+      </a>
+
+      <form class="pay-form" action="live-trip.html">
+        <input
+          type="checkbox"
+          id="share-trip"
+          class="visually-hidden share-input"
+          checked
+        />
+        <label for="share-trip" class="review-card share-toggle">
+          <span class="share-title">Share trip with friends</span>
+          <span class="share-detail">Ev, Liv and Keira see your ETA</span>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Pay $13.26</button>
+      </form>
     </main>
-
-    <footer>
-      <p>Transit App</p>
-    </footer>
   </body>
 </html>

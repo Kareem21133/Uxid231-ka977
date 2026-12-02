@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose a ride</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+
+  <body class="where-page has-fixed-button">
+    <div class="map-header">
+      <img
+        src="images/map.webp"
+        alt="Map of the route from Drexel to McGillin's"
+        class="map-img"
+      />
+      <a
+        href="where-to.html"
+        class="icon-button map-back"
+        aria-label="Back to where to"
+      >
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
+      </a>
+    </div>
+
+    <main class="sheet">
+      <h1>Choose a ride</h1>
+      <p class="ride-trip">To McGillin's · 1.1 mi</p>
+      <!--Ai helped me with this part on being able to highlight the selected choice-->
+      <form class="ride-form" action="trip-review.html">
+        <fieldset class="ride-list">
+          <legend class="visually-hidden">Ride options</legend>
+
+          <input
+            type="radio"
+            name="ride"
+            id="ride-uber"
+            value="uber"
+            class="visually-hidden ride-input"
+            checked
+          />
+          <label for="ride-uber" class="ride-option">
+            <span class="material-icons ride-icon" aria-hidden="true"
+              >directions_car</span
+            >
+            <span class="ride-name">Uber</span>
+            <span class="ride-detail">Rideshare · 6 min</span>
+            <span class="ride-price">$13.26</span>
+          </label>
+
+          <input
+            type="radio"
+            name="ride"
+            id="ride-lyft"
+            value="lyft"
+            class="visually-hidden ride-input"
+          />
+          <label for="ride-lyft" class="ride-option">
+            <span class="material-icons ride-icon" aria-hidden="true"
+              >directions_car</span
+            >
+            <span class="ride-name">Lyft</span>
+            <span class="ride-detail">Rideshare · 8 min</span>
+            <span class="ride-price">$11.43</span>
+          </label>
+
+          <input
+            type="radio"
+            name="ride"
+            id="ride-subway"
+            value="subway"
+            class="visually-hidden ride-input"
+          />
+          <label for="ride-subway" class="ride-option">
+            <span class="material-icons ride-icon" aria-hidden="true"
+              >subway</span
+            >
+            <span class="ride-name">Subway</span>
+            <span class="ride-detail">Subway · 10 min</span>
+            <span class="ride-price">$3.00</span>
+          </label>
+
+          <input
+            type="radio"
+            name="ride"
+            id="ride-walk"
+            value="walk"
+            class="visually-hidden ride-input"
+          />
+          <label for="ride-walk" class="ride-option">
+            <span class="material-icons ride-icon" aria-hidden="true"
+              >directions_walk</span
+            >
+            <span class="ride-name">Walking</span>
+            <span class="ride-detail">Walking · 55 min</span>
+            <span class="ride-price">Free</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Choose ride</button>
+      </form>
+    </main>
+  </body>
+</html>
