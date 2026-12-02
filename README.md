@@ -8,6 +8,12 @@ I am a software engineering major with a minor in UI/UX. I am a 4th year right n
 
 My website would be completing a protoype project I did months ago. It is a all in one transit app where you can track all the ways to travel to one place without switching apps every second. You can buy an uber or lyft from it too.
 
+## Who it's for / how to run it
+
+Roam is for people going out in the city with friends. Instead of jumping between Uber, Lyft, Maps and group chats, you can see where your friends are, find events, and compare rides all in one app. It's made for phones.
+
+Live site: https://uxid231-ka977.vercel.app/index.html
+
 ## AI USE:
 
 The policy is that we are allowed during development between check ins and declare any use of AI tools.
